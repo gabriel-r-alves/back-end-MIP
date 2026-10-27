@@ -33,7 +33,7 @@ class BranchNetworkPublic(BaseModel):
     ip_version: str
     start_readable: str
     end_readable: str
-    description: str
+    description: str | None
 
 
 class BranchNetworksPublic(BaseModel):

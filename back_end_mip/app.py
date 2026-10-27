@@ -1,15 +1,16 @@
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
-from .routers import(
+from back_end_mip.routers import(
     printers,
     branches,
     branch_networks,
     targets
-    )
+)
 
 
 app = FastAPI()
+
 app.include_router(printers.router)
 app.include_router(branches.router)
 app.include_router(branch_networks.router)
@@ -30,3 +31,8 @@ app.add_middleware(
 def read_root():
     return {'message': 'Olá mundo!'}
 
+
+if __name__ == "__main__":
+    pass
+
+        

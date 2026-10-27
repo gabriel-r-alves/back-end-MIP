@@ -2,6 +2,7 @@ from back_end_mip.database.models import Position
 
 from sqlalchemy import select
 
+
 class PositionRepository:
     def __init__(self, session):
         self.session = session

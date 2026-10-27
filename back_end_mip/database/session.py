@@ -1,5 +1,3 @@
-from contextlib import contextmanager
-
 from sqlalchemy     import create_engine
 from sqlalchemy.orm import sessionmaker
 
@@ -18,7 +16,6 @@ SessionLocal = sessionmaker(
     autocommit=False
 )
 
-@contextmanager
 def get_session():
     with SessionLocal() as session:
         yield session

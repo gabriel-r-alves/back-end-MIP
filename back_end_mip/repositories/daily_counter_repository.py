@@ -4,6 +4,7 @@ from sqlalchemy     import select, and_, delete
 
 from datetime       import date
 
+
 class DailyCounterRepository():
     def __init__(self, session):
         self.session = session

@@ -1,6 +1,6 @@
-from sqlalchemy import select
-from back_end_mip.database.session import SessionLocal
 from back_end_mip.database.models import Company
+
+from sqlalchemy import select
 
 
 class CompanyRepository:

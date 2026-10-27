@@ -1,5 +1,5 @@
 from back_end_mip.database.models import Branch
-from back_end_mip.database.session import SessionLocal
+
 from sqlalchemy import select
 
 

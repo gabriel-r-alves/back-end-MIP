@@ -1,22 +1,15 @@
 #from ..dependencies import get_token_header
-from ..models import BranchNetwork
-from ..database import get_session
+from back_end_mip.repositories import BranchNetworkRepository
+from back_end_mip.dependencies import BranchNetworkServiceDep
 
-from fastapi import APIRouter, Depends, HTTPException
+from fastapi import APIRouter, HTTPException
 
 from http import HTTPStatus
 
-from typing import Annotated
-
-from sqlalchemy.orm import Session
-
-from ..schemas import(
+from back_end_mip.schemas import(
     BranchNetworkPublic,
-    BranchNetworksPublic,
     ListBranchesNetworksPublic
 )
-
-SessionDep = Annotated[Session, Depends(get_session)]
 
 router = APIRouter(
     prefix="/networks",
@@ -31,39 +24,10 @@ router = APIRouter(
     status_code=HTTPStatus.OK,
     response_model=ListBranchesNetworksPublic
 )
-def read_networks(
-    session:SessionDep
-):
-    networks = BranchNetwork.get_all(session)
-    
-    if len(networks) == 0:
-        raise HTTPException(status_code=404, detail="Table is empty")
-    
-    networks_by_branch = {}
-    
-    for network in networks:
-        if network.branch_id not in networks_by_branch:
-            networks_by_branch[network.branch_id] = []
+def read_networks(service: BranchNetworkServiceDep):
+    networks = service.get_networks_grouped_by_branch()
 
-        networks_by_branch[network.branch_id].append(
-            BranchNetworkPublic(
-                id=network.id,
-                ip_version=network.ip_version,
-                start_readable=network.start_readable,
-                end_readable=network.end_readable,
-                description=network.description
-            )
-        )
-        
-    return {
-        "networks_by_branch_id": [
-            {
-                "branch_id": branch_id,
-                "networks": networks
-            }
-            for branch_id, networks in networks_by_branch.items()
-        ]
-    }
+    return {"networks_by_branch_id": networks}
 
 
 @router.get(
@@ -71,10 +35,16 @@ def read_networks(
     status_code=HTTPStatus.OK,
     response_model=BranchNetworkPublic
 )
-def read_network_by_id(network_id:str, session: SessionDep):
-    network = BranchNetwork.get_by_id(network_id, session)
+def read_network_by_id(
+    network_id:str,
+    service: BranchNetworkServiceDep
+):
+    network = service.get_network_by_id(network_id)
     
     if network is None:
-        raise HTTPException(status_code=404, detail="Network by id not found")
+        raise HTTPException(
+            status_code=404, detail="Network by id not found"
+        )
+    
     return network
 

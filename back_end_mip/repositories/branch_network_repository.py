@@ -1,8 +1,4 @@
 from back_end_mip.database.models import BranchNetwork
-from back_end_mip.database.models.branch_network import IpVersion
-from back_end_mip.database.session import SessionLocal
-from back_end_mip.loggin import log_error
-
 
 from sqlalchemy import select
 

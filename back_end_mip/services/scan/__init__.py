@@ -1,2 +1,2 @@
-from .scan_target_service import ScanTargetService, PrinterScanTargetResp, NetworkScanTargetResp
-from .validator import ScanValidator
+from .printer_scan_target_service import PrinterScanTargetService
+from .network_scan_target_service import NetworkScanTargetService

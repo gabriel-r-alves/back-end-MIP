@@ -1,22 +1,15 @@
 #from ..dependencies import get_token_header
-from ..models import Branch, BranchNetwork
-from ..database import get_session
+from back_end_mip.dependencies import BranchNetworkServiceDep, BranchServiceDep
 
-from fastapi import APIRouter, Depends, HTTPException
+from fastapi import APIRouter, HTTPException
 
 from http import HTTPStatus
 
-from typing import Annotated
-
-from sqlalchemy.orm import Session
-
-from ..schemas import(
+from back_end_mip.schemas import(
     BranchPublic,
     ListBranchPublic,
     BranchNetworksPublic
 )
-
-SessionDep = Annotated[Session, Depends(get_session)]
 
 router = APIRouter(
     prefix="/branches",
@@ -31,13 +24,12 @@ router = APIRouter(
     status_code=HTTPStatus.OK,
     response_model=ListBranchPublic
 )
-def read_branches(
-    session:SessionDep
-):
-    branches = Branch.get_all(session)
+def read_branches(service: BranchServiceDep):
+    branches = service.get_all_branches()
     
     if len(branches) == 0:
         raise HTTPException(status_code=404, detail="Table is empty")
+    
     return {"branches": branches}
 
 
@@ -46,11 +38,12 @@ def read_branches(
     status_code=HTTPStatus.OK,
     response_model=BranchPublic
 )
-def read_branch(branch_id:str, session: SessionDep):
-    branch = Branch.get_by_id(branch_id, session)
+def read_branch(service: BranchServiceDep, branch_id: str):
+    branch = service.get_branch_by_id(branch_id)
     
     if branch is None:
         raise HTTPException(status_code=404, detail="Branch not found")
+    
     return branch
 
 
@@ -59,8 +52,8 @@ def read_branch(branch_id:str, session: SessionDep):
     status_code=HTTPStatus.OK,
     response_model=BranchNetworksPublic
 )
-def read_branch_networks(branch_id:str, session: SessionDep):
-    networks = BranchNetwork.get_by_branch_id(branch_id, session)
+def read_branch_networks(service: BranchNetworkServiceDep, branch_id:str):
+    networks = service.get_all_networks_by_branch_id(branch_id)
 
     if len(networks) == 0:
         raise HTTPException(

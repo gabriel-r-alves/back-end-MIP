@@ -1,9 +1,7 @@
+from back_end_mip.database.models.data_raw_counters  import RawCounter
+
 from sqlalchemy.sql import select
 from sqlalchemy import and_, func
-
-from datetime import date
-
-from back_end_mip.database.models.data_raw_counters  import RawCounter
 
 
 class RawCounterRepository:

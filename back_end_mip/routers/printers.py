@@ -1,21 +1,14 @@
 #from ..dependencies import get_token_header
-from ..models import Printer
-from ..database import get_session
+from back_end_mip.dependencies import PrinterServiceDep
 
-from fastapi import APIRouter, Depends, HTTPException
+from fastapi import APIRouter, HTTPException
 
 from http import HTTPStatus
 
-from typing import Annotated
-
-from sqlalchemy.orm import Session
-
-from ..schemas import(
+from back_end_mip.schemas import(
     PrinterPublic,
     ListPrinterPublic
 )
-
-SessionDep = Annotated[Session, Depends(get_session)]
 
 
 router = APIRouter(
@@ -31,11 +24,13 @@ router = APIRouter(
     response_model=ListPrinterPublic
 )
 def read_printers(
-    session:SessionDep
+    service: PrinterServiceDep
 ):
-    printers = Printer.get_all(session)
+    printers = service.get_all_printers()
+    
     if len(printers) == 0:
         raise HTTPException(status_code=404, detail="Table is empty")
+    
     return {"printers": printers}
 
 
@@ -44,10 +39,12 @@ def read_printers(
     status_code=HTTPStatus.OK,
     response_model=PrinterPublic
 )
-def read_printer(printer_serial: str, session:SessionDep):
-    printer = Printer.get_by_serial(printer_serial, session)
+def read_printer(service: PrinterServiceDep, printer_serial: str):
+    printer = service.get_printer_by_serial(printer_serial)
+    
     if printer is None:
         raise HTTPException(status_code=404, detail="Printer not found")
+    
     return printer
 
 
@@ -55,7 +52,8 @@ def read_printer(printer_serial: str, session:SessionDep):
     "/",
     status_code=HTTPStatus.CREATED
 )
-def add_printer(printer, session: SessionDep):
-    pass
+def add_printer(service: PrinterServiceDep, printer):
+    print(printer)
+    return
     
     

@@ -1,6 +1,6 @@
 from ..base import Base
 
-from models.company               import Company
+from .company               import Company
 from .printer               import Printer
 from .branch                import Branch
 from .positions             import Position

@@ -1,6 +1,7 @@
+from back_end_mip.database.models.data_error_counters import ErrorCounter
+
 from sqlalchemy import select, func, and_
 
-from back_end_mip.database.models.data_error_counters import ErrorCounter
 
 class ErrorCounterRepository:
     def __init__(self, session):
