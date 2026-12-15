@@ -1,5 +1,4 @@
 #from ..dependencies import get_token_header
-from back_end_mip.repositories import BranchNetworkRepository
 from back_end_mip.dependencies import BranchNetworkServiceDep
 
 from fastapi import APIRouter, HTTPException
@@ -8,6 +7,7 @@ from http import HTTPStatus
 
 from back_end_mip.schemas import(
     BranchNetworkPublic,
+    BranchNetworkDB,
     ListBranchesNetworksPublic
 )
 
@@ -30,6 +30,16 @@ def read_networks(service: BranchNetworkServiceDep):
     return {"networks_by_branch_id": networks}
 
 
+@router.post(
+    "/",
+    status_code=HTTPStatus.CREATED
+)
+def add_network(service: BranchNetworkServiceDep, network: BranchNetworkDB):
+    print('Rede recebida para criar!')
+    service.insert_network(network)
+    return
+
+
 @router.get(
     "/{network_id}",
     status_code=HTTPStatus.OK,
@@ -48,3 +58,16 @@ def read_network_by_id(
     
     return network
 
+
+@router.patch(
+    "/{network_id}"
+)
+def update_network(
+    network_id: int,
+    network_data: BranchNetworkDB,
+    service: BranchNetworkServiceDep
+):
+    service.update_network(
+        network_id,
+        network_data
+    )

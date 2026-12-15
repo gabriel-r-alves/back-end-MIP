@@ -7,7 +7,9 @@ from http import HTTPStatus
 
 from back_end_mip.schemas import(
     PrinterPublic,
-    ListPrinterPublic
+    ListPrinterPublic,
+    PrinterDB,
+    ListPrinterDb
 )
 
 
@@ -21,7 +23,7 @@ router = APIRouter(
 @router.get(
     "/",
     status_code=HTTPStatus.OK,
-    response_model=ListPrinterPublic
+    response_model=ListPrinterDb
 )
 def read_printers(
     service: PrinterServiceDep
@@ -52,8 +54,23 @@ def read_printer(service: PrinterServiceDep, printer_serial: str):
     "/",
     status_code=HTTPStatus.CREATED
 )
-def add_printer(service: PrinterServiceDep, printer):
-    print(printer)
+def add_printer(service: PrinterServiceDep, printer: PrinterDB):
+    print('Filial Recebida para criar!')
+    service.insert_printer(printer)
     return
     
     
+@router.patch(
+    "/{printer_serial}",
+)
+def update_printer(
+    printer_serial: str,
+    printer_data: PrinterDB,
+    service: PrinterServiceDep
+):
+    print('Impressora Recebida para atualizar!')
+    service.update_printer(
+        printer_serial=printer_serial,
+        printer_data=printer_data
+    )
+    return

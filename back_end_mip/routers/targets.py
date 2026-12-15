@@ -10,7 +10,7 @@ from back_end_mip.schemas import ListScanTargetPublic
 from back_end_mip.dependencies import PrinterScanTargetServiceDep, NetworkScanTargetServiceDep
 
 router = APIRouter(
-    prefix="/scans",
+    prefix="/scan",
     tags=["ScanTargets"],
     #dependencies=[Depends(get_token_header)], Adicionar futuramente quando estiver implementado funcional
     responses={404: {"description": "Not found"}},

@@ -2,10 +2,10 @@ from typing import Optional
 
 from .printer_sync_conext import PrinterSyncContext
 
-from monitoramento_impressoras_backend.database.models.printer import StatusPrinter
-from monitoramento_impressoras_backend.database.models import Printer
+from back_end_mip.database.models.printer import StatusPrinter
+from back_end_mip.database.models import Printer
 
-from monitoramento_impressoras_backend.utils.loggin import log_error, log_info
+from back_end_mip.loggin import log_error, log_info
 
 
 class PrinterSynchronizer:

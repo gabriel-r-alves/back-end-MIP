@@ -7,7 +7,9 @@ from http import HTTPStatus
 
 from back_end_mip.schemas import(
     BranchPublic,
+    BranchDB,
     ListBranchPublic,
+    ListBranchDB,
     BranchNetworksPublic
 )
 
@@ -22,7 +24,7 @@ router = APIRouter(
 @router.get(
     "/",
     status_code=HTTPStatus.OK,
-    response_model=ListBranchPublic
+    response_model=ListBranchDB
 )
 def read_branches(service: BranchServiceDep):
     branches = service.get_all_branches()
@@ -38,7 +40,7 @@ def read_branches(service: BranchServiceDep):
     status_code=HTTPStatus.OK,
     response_model=BranchPublic
 )
-def read_branch(service: BranchServiceDep, branch_id: str):
+def read_branch_by_id(service: BranchServiceDep, branch_id: str):
     branch = service.get_branch_by_id(branch_id)
     
     if branch is None:
@@ -65,4 +67,31 @@ def read_branch_networks(service: BranchNetworkServiceDep, branch_id:str):
         "branch_id": branch_id,
         "networks": networks
     }
+
+
+@router.post(
+    "/",
+    status_code=HTTPStatus.CREATED
+)
+def add_branch(service: BranchServiceDep, branch:BranchDB):
+    print('Filial Recebida para criar!')
+    service.insert_branch(branch)
+    return
+
+
+@router.patch(
+    "/{branch_id}",
+)
+def update_branch(
+    branch_id: int,
+    branch_data: BranchDB,
+    service: BranchServiceDep
+):
+    print('Filial Recebida para atualizar!')
+    service.update_branch(
+        branch_id,
+        branch_data
+    )
+    return
+
 
